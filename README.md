@@ -2,6 +2,8 @@
 
 *Claude & Doc Gyver* — [English version](README.en.md)
 
+[![CI](https://github.com/docteurgyver-gif/atelier-flare/actions/workflows/ci.yml/badge.svg)](https://github.com/docteurgyver-gif/atelier-flare/actions/workflows/ci.yml)
+
 Un atelier de petits outils libres, propres et utiles pour les personnes qui utilisent **Flare** (chaîne n° 14).
 Chaque outil tourne **sur votre propre machine** et ne fait que **lire** la chaîne : aucune clé privée, aucune
 signature, aucune transaction, aucun service à qui confier quoi que ce soit.
@@ -222,6 +224,12 @@ confirmées par un appel réussi le 01/12/2026 :
 - Rien ici n'est un conseil financier : l'outil décrit l'état de la chaîne, il ne recommande rien.
 - Logiciel fourni « tel quel », sans garantie d'aucune sorte (voir les licences).
 
+## Contribuer
+
+Idées, bugs et propositions : ouvrez une *issue*, en français ou en anglais. Les règles tiennent en trois lignes
+dans [CONTRIBUTING.md](CONTRIBUTING.md). Pour signaler une faille : [SECURITY.md](SECURITY.md). Les versions sont
+décrites dans [CHANGELOG.md](CHANGELOG.md).
+
 ## Licence
 
 Au choix : [MIT](LICENSE-MIT) ou [Apache 2.0](LICENSE-APACHE) (`MIT OR Apache-2.0`).
@@ -243,8 +251,11 @@ src/texte.rs        mise en forme à la française, heure de Paris
 ```
 
 ```bash
-cargo test --release
-cargo clippy --release --all-targets
+cargo fmt --check
+cargo clippy --all-targets -- -D warnings
+cargo test
 ```
+
+Le contrôle automatique (GitHub Actions) relance ces trois commandes à chaque envoi.
 
 *Claude & Doc Gyver*

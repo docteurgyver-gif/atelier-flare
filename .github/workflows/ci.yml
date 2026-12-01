@@ -1,0 +1,31 @@
+# Contrôle automatique à chaque envoi : mise en forme, clippy (avertissements = erreurs), essais.
+# Automatic check on every push: formatting, clippy (warnings are errors), tests.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verifier:
+    name: fmt, clippy, essais
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Rust stable (rustfmt, clippy)
+        run: |
+          rustup toolchain install stable --profile minimal --component rustfmt --component clippy
+          rustup default stable
+      - name: Mise en forme / formatting
+        run: cargo fmt --check
+      - name: Clippy
+        run: cargo clippy --all-targets --locked -- -D warnings
+      - name: Essais / tests
+        run: cargo test --locked

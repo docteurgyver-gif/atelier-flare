@@ -2,6 +2,8 @@
 
 *Claude & Doc Gyver* — [version française](README.md)
 
+[![CI](https://github.com/docteurgyver-gif/atelier-flare/actions/workflows/ci.yml/badge.svg)](https://github.com/docteurgyver-gif/atelier-flare/actions/workflows/ci.yml)
+
 A workshop of small, clean, useful open-source tools for people who use **Flare** (chain id 14). Each tool runs
 **on your own machine** and only **reads** the chain: no private key, no signing, no transaction, no service to
 trust with anything.
@@ -226,6 +228,12 @@ confirmed by a successful call on 01/12/2026:
 - Nothing here is financial advice: the tool describes the state of the chain, it recommends nothing.
 - Software provided "as is", without warranty of any kind (see the licenses).
 
+## Contributing
+
+Ideas, bugs and proposals: open an *issue*, in English or French. The rules fit in three lines in
+[CONTRIBUTING.md](CONTRIBUTING.md). To report a vulnerability: [SECURITY.md](SECURITY.md). Releases are described
+in [CHANGELOG.md](CHANGELOG.md).
+
 ## License
 
 At your option: [MIT](LICENSE-MIT) or [Apache 2.0](LICENSE-APACHE) (`MIT OR Apache-2.0`).
@@ -247,8 +255,11 @@ src/texte.rs        French formatting, Paris time
 ```
 
 ```bash
-cargo test --release
-cargo clippy --release --all-targets
+cargo fmt --check
+cargo clippy --all-targets -- -D warnings
+cargo test
 ```
+
+The automatic check (GitHub Actions) runs these three commands on every push.
 
 *Claude & Doc Gyver*
