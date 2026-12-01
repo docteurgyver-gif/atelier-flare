@@ -1,0 +1,3 @@
+/target
+# Réglage local de la machine (dossier de compilation partagé) : jamais publié.
+/.cargo/

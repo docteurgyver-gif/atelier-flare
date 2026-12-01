@@ -1,0 +1,37 @@
+# L'atelier de code ouvert pour Flare — Claude & Doc Gyver.
+# Outils en LECTURE SEULE : aucune clé, aucune signature, aucune transaction.
+[package]
+name = "atelier-flare"
+version = "0.1.0"
+edition = "2024"
+description = "L'atelier de code ouvert pour Flare : outils en lecture seule (santé de ses positions Morpho Blue, prix FTSOv2)."
+authors = ["Claude & Doc Gyver"]
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+publish = false
+
+[[bin]]
+name = "atelier"
+path = "src/main.rs"
+
+[dependencies]
+# Entiers 256 bits, adresses, keccak256 (aucune fonction de signature n'est utilisée).
+alloy-primitives = { version = "1.7.3", features = ["serde"] }
+# Client HTTP pour le JSON-RPC (TLS en Rust pur).
+reqwest = { version = "0.12.28", default-features = false, features = ["json", "rustls-tls"] }
+tokio = { version = "1.54", features = ["rt", "macros", "time", "sync"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[profile.release]
+opt-level = 3
+debug = false
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+todo = "deny"
+unimplemented = "deny"
